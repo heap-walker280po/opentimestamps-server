@@ -18,14 +18,13 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import json
-from opentimestamps.dag import MemoryDag,Hash,Verify
-from opentimestamps.serialization import json_serialize
+import unittest
 
-dag = MemoryDag()
+import opentimestamps.tests.serialization
 
-a = Hash(inputs=('hello world!',),dag=dag)
-b = Hash(inputs=('goodbye world!',),dag=dag)
-c = Hash(inputs=(a,b),dag=dag)
+loader = unittest.TestLoader()
 
-print(json.dumps(json_serialize(c),indent=4))
+suite = loader.loadTestsFromModule(opentimestamps.tests.serialization)
+
+runner = unittest.TextTestRunner(verbosity=2)
+result = runner.run(suite)
